@@ -393,13 +393,12 @@ export const INITIAL_APARTMENTS: Apartment[] = [
       'Comedor',
       'Balcón'
     ],
-    mainImage: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80',
+    mainImage: '/src/assets/images/h2_cartagena_hero_1784309703294.jpg',
     gallery: [
-      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80',
-      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=800&q=80',
-      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80'
+      '/src/assets/images/h2_cartagena_hero_1784309703294.jpg',
+      '/src/assets/images/h2_cartagena_living_real_1784311115614.jpg',
+      '/src/assets/images/h2_cartagena_bedroom_1784309716192.jpg',
+      '/src/assets/images/h2_cartagena_terrace_1784309736106.jpg'
     ],
     coordinates: { lat: 10.4136, lng: -75.5531 },
     unavailableDates: [],
