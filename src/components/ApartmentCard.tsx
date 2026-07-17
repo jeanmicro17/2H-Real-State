@@ -1,6 +1,7 @@
 import React from 'react';
 import { Star, Users, BedDouble, Bath, ArrowRight, Eye } from 'lucide-react';
 import { Apartment } from '../types';
+import { formatPrice } from '../utils';
 
 interface ApartmentCardProps {
   apartment: Apartment;
@@ -44,9 +45,9 @@ export default function ApartmentCard({ apartment, onSelect, isSelected }: Apart
         {/* Precio flotante elegante */}
         <div className="absolute bottom-4 left-4 text-white">
           <span className="font-mono text-xs opacity-90 uppercase tracking-wider block leading-none">Desde</span>
-          <span className="font-sans font-bold text-xl tracking-tight">
-            ${apartment.pricePerNight}{' '}
-            <span className="font-mono text-xs font-normal opacity-85">USD / noche</span>
+          <span className="font-sans font-bold text-base tracking-tight">
+            {formatPrice(apartment.pricePerNight)}
+            <span className="font-mono text-[9px] font-normal opacity-85"> / noche</span>
           </span>
         </div>
 

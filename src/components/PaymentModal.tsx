@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CreditCard, ShieldCheck, Lock, X, Check, Loader2, Sparkles, Receipt, Download } from 'lucide-react';
 import { Apartment } from '../types';
+import { formatPrice, formatPriceShort } from '../utils';
 
 interface PaymentModalProps {
   isOpen: boolean;
@@ -145,7 +146,7 @@ export default function PaymentModal({
             <div className="border-t border-[#F5EDE2] pt-4">
               <div className="flex justify-between items-baseline">
                 <span className="font-sans font-bold text-sm text-[#3A322B]">Total a Pagar:</span>
-                <span className="font-sans font-bold text-2xl text-[#A38D75]">${bookingDetails.totalPrice} USD</span>
+                <span className="font-sans font-bold text-xl text-[#A38D75]">{formatPrice(bookingDetails.totalPrice)}</span>
               </div>
             </div>
           </div>
@@ -359,7 +360,7 @@ export default function PaymentModal({
                   </div>
                   <div className="flex justify-between border-b border-[#F4EFEA] pb-1">
                     <span>Monto Cobrado:</span>
-                    <span className="font-bold text-green-600">${bookingDetails.totalPrice} USD</span>
+                    <span className="font-bold text-green-600">{formatPrice(bookingDetails.totalPrice)}</span>
                   </div>
                   <div className="flex justify-between">
                     <span>Método de Pago:</span>
@@ -376,16 +377,16 @@ export default function PaymentModal({
                 <button
                   onClick={() => {
                     const printContent = `
-                      RECIBO DE RESERVACIÓN KALA NORDIC CARTAGENA
+                      RECIBO DE RESERVACIÓN H&2 REAL ESTATE
                       =========================================
                       Localizador: ${bookingRef}
                       Apartamento: ${apartment.name}
                       Huésped: ${cardName.toUpperCase()}
                       Periodo: ${bookingDetails.checkIn} al ${bookingDetails.checkOut}
                       Huéspedes: ${bookingDetails.guests}
-                      Total Cobrado: ${bookingDetails.totalPrice} USD
+                      Total Cobrado: ${formatPrice(bookingDetails.totalPrice)}
                       =========================================
-                      Gracias por confiar en el lujo nórdico de Cartagena.
+                      Gracias por confiar en el lujo de H&2 Real Estate Cartagena.
                     `;
                     const blob = new Blob([printContent], { type: 'text/plain' });
                     const url = URL.createObjectURL(blob);

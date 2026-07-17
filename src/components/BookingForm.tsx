@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Users, Calculator, Sparkles, CheckCircle, AlertTriangle } from 'lucide-react';
 import { Apartment } from '../types';
+import { formatPrice, formatPriceShort } from '../utils';
 
 interface BookingFormProps {
   apartment: Apartment;
@@ -53,13 +54,13 @@ export default function BookingForm({ apartment, onLaunchPayment }: BookingFormP
   const [errorMsg, setErrorMsg] = useState('');
   const [isValidDates, setIsValidDates] = useState(false);
 
-  // Costos fijos
-  const cleaningFee = 50; // USD
-  const serviceFeePercent = 0.10; // 10% de tasa nórdica de conserjería de lujo
+  // Costos dinámicos basados en la propiedad (en COP)
+  const cleaningFee = apartment.cleaningFee || 120000;
+  const registrationFeeUnit = apartment.registrationFee || 30000;
+  const serviceFee = registrationFeeUnit * guests; // Usamos serviceFee para almacenar la tarifa de registro y no romper firmas
 
   const totalNights = calculateNightsCount(checkIn, checkOut);
   const subtotal = totalNights * apartment.pricePerNight;
-  const serviceFee = Math.round(subtotal * serviceFeePercent);
   const totalPrice = subtotal + cleaningFee + serviceFee;
 
   // Validar disponibilidad e intervalos
@@ -126,8 +127,8 @@ export default function BookingForm({ apartment, onLaunchPayment }: BookingFormP
       <form onSubmit={handleSubmit} className="space-y-4">
         {/* Tarifas */}
         <div className="flex items-baseline justify-between mb-4">
-          <span className="font-sans font-bold text-2xl text-[#3A322B]">
-            ${apartment.pricePerNight} <span className="font-mono text-xs font-normal text-[#7A6E5F]">USD / noche</span>
+          <span className="font-sans font-bold text-xl text-[#3A322B]">
+            {formatPrice(apartment.pricePerNight)} <span className="font-mono text-xs font-normal text-[#7A6E5F]">/ noche</span>
           </span>
           <span className="font-mono text-[10px] text-[#A38D75] uppercase tracking-wider">
             ★ {apartment.rating.toFixed(2)}
@@ -207,26 +208,26 @@ export default function BookingForm({ apartment, onLaunchPayment }: BookingFormP
             </h5>
             <div className="flex justify-between text-xs text-[#5A5044]">
               <span>
-                ${apartment.pricePerNight} USD x {totalNights} noches
+                Tarifa x {totalNights} noches
               </span>
-              <span className="font-semibold">${subtotal} USD</span>
+              <span className="font-semibold">{formatPriceShort(subtotal)}</span>
             </div>
             <div className="flex justify-between text-xs text-[#5A5044]">
               <span className="flex items-center gap-1">
-                Tasa de limpieza única
+                Tarifa de limpieza única
               </span>
-              <span className="font-semibold">${cleaningFee} USD</span>
+              <span className="font-semibold">{formatPriceShort(cleaningFee)}</span>
             </div>
             <div className="flex justify-between text-xs text-[#5A5044]">
               <span className="flex items-center gap-1">
-                Servicio Conserjería Nórdica (10%)
+                Registro de Huéspedes ({guests} {guests === 1 ? 'huésped' : 'huéspedes'})
               </span>
-              <span className="font-semibold">${serviceFee} USD</span>
+              <span className="font-semibold">{formatPriceShort(serviceFee)}</span>
             </div>
             
             <div className="pt-3 border-t border-[#F5EDE2] flex justify-between text-sm text-[#3A322B] font-bold">
               <span>Monto Total Estimado</span>
-              <span className="text-[#A38D75]">${totalPrice} USD</span>
+              <span className="text-[#A38D75]">{formatPrice(totalPrice)}</span>
             </div>
           </div>
         )}
@@ -246,7 +247,7 @@ export default function BookingForm({ apartment, onLaunchPayment }: BookingFormP
         </button>
 
         <p className="font-mono text-[8px] text-[#9A8E7E] text-center uppercase tracking-wider leading-relaxed">
-          No se realizará ningún cargo aún. Estás protegido por nuestro protocolo de garantía nórdica.
+          No se realizará ningún cargo aún. Estás protegido por nuestro protocolo de garantía H&2 Real Estate.
         </p>
       </form>
     </div>

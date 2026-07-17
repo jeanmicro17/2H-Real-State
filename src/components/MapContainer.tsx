@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { APIProvider, Map, AdvancedMarker, Pin, useMap } from '@vis.gl/react-google-maps';
 import { Apartment } from '../types';
 import { MapPin, Globe, Compass, Sliders, Info, ShieldAlert, Key } from 'lucide-react';
+import { formatPriceShort } from '../utils';
 
 interface MapContainerProps {
   apartments: Apartment[];
@@ -269,7 +270,7 @@ export default function MapContainer({ apartments, selectedApartment, onSelectAp
                         }`}
                       >
                         <MapPin className={`w-3.5 h-3.5 ${isSelected ? 'text-[#E6DEC2]' : 'text-[#A38D75]'}`} />
-                        <span>${apt.pricePerNight} USD</span>
+                        <span>{formatPriceShort(apt.pricePerNight)}</span>
                       </div>
                       <div
                         className={`w-2 h-2 rotate-45 -mt-1 border-r border-b ${
@@ -306,7 +307,7 @@ export default function MapContainer({ apartments, selectedApartment, onSelectAp
                     </div>
                     <div className="flex items-center justify-between font-mono text-[11px] border-t border-[#F4EFEA] pt-2">
                       <span className="text-[#9A8E7E]">Precio:</span>
-                      <span className="font-bold text-[#3A322B]">${selectedApartment.pricePerNight} USD / noche</span>
+                      <span className="font-bold text-[#3A322B]">{formatPriceShort(selectedApartment.pricePerNight)} / noche</span>
                     </div>
                   </div>
                 ) : (

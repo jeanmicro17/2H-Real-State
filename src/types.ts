@@ -28,6 +28,11 @@ export interface Apartment {
   coordinates: Coordinates;
   unavailableDates: string[]; // Formato YYYY-MM-DD
   reviews: Review[];
+  cleaningFee?: number; // Tarifa fija de limpieza
+  registrationFee?: number; // Tarifa de ingreso por huésped
+  checkInTime?: string;
+  checkOutTime?: string;
+  houseRules?: string[];
 }
 
 export interface Booking {

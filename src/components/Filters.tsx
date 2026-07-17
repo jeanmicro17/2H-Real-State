@@ -1,6 +1,7 @@
 import React from 'react';
 import { Search, MapPin, DollarSign, Calendar, Users, SlidersHorizontal, RefreshCw } from 'lucide-react';
 import { SearchFilters } from '../types';
+import { formatPrice, formatPriceShort } from '../utils';
 
 interface FiltersProps {
   filters: SearchFilters;
@@ -142,23 +143,23 @@ export default function Filters({ filters, onFilterChange, onResetFilters, maxPr
               Precio Máximo
             </label>
             <span className="font-sans text-xs font-semibold text-[#5A5044] bg-[#EFE8E0] px-2 py-0.5 rounded-none border border-[#E5DBCE]">
-              ${filters.priceRange[1]} USD
+              {formatPriceShort(filters.priceRange[1])}
             </span>
           </div>
           <div className="relative mt-2">
             <input
               type="range"
-              min="100"
+              min="300000"
               max={maxPrice}
-              step="10"
+              step="50000"
               value={filters.priceRange[1]}
               onChange={handlePriceChange}
               id="filter-price-slider"
               className="w-full h-1.5 bg-[#E6DEC2] rounded-none appearance-none cursor-pointer accent-[#A38D75]"
             />
             <div className="flex justify-between font-mono text-[8px] text-[#B0A494] mt-1">
-              <span>$100 USD</span>
-              <span>${maxPrice} USD</span>
+              <span>{formatPriceShort(300000)}</span>
+              <span>{formatPriceShort(maxPrice)}</span>
             </div>
           </div>
         </div>

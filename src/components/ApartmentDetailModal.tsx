@@ -38,6 +38,11 @@ export default function ApartmentDetailModal({
   const [isPaymentOpen, setIsPaymentOpen] = useState(false);
   const [currentBookingDetails, setCurrentBookingDetails] = useState<any>(null);
 
+  // Synchronize activePhoto when apartment or its mainImage changes
+  React.useEffect(() => {
+    setActivePhoto(apartment.mainImage);
+  }, [apartment.id, apartment.mainImage]);
+
   if (!isOpen) return null;
 
   const handleLaunchPayment = (details: any) => {
@@ -95,7 +100,7 @@ export default function ApartmentDetailModal({
             <div className="lg:col-span-8 relative aspect-[16/9] bg-[#FAF7F2] overflow-hidden border border-[#EBE3D7]">
               <img
                 src={activePhoto}
-                alt="Detalle de interiores nórdicos del apartamento"
+                alt="Detalle de interiores de lujo del apartamento"
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover transition-all duration-500"
               />
@@ -149,7 +154,7 @@ export default function ApartmentDetailModal({
                 <span className="text-[#9A8E7E] text-xs font-mono">• Calificación ★ {apartment.rating.toFixed(2)}</span>
               </div>
               <p className="font-serif italic text-sm text-[#8D7F70] leading-relaxed">
-                Diseño nórdico de calidez orgánica, muros de estuco blanco lavado y maderas nobles.
+                Diseño contemporáneo de calidez orgánica, muros de estuco blanco lavado y maderas nobles.
               </p>
             </div>
 
@@ -208,11 +213,21 @@ export default function ApartmentDetailModal({
             <div className="bg-[#FCFBF9] border border-[#E9E1D5] p-5">
               <h5 className="font-mono text-[9px] uppercase tracking-widest text-[#3A322B] font-bold mb-2 flex items-center gap-1.5">
                 <ShieldCheck className="w-4 h-4 text-[#A38D75]" />
-                Protocolo de Garantía Nórdica
+                Normas de la Casa y Protocolo H&2
               </h5>
-              <p className="font-sans text-[11px] text-[#7A6E5F] leading-relaxed">
-                Check-in: 3:00 PM • Check-out: 11:00 AM • Se prohíben ruidos estridentes o fiestas masivas. Se exige cuidado estricto con los acabados en madera de roble e hilo de lino. Servicio de atención telefónica con conserje privado disponible las 24 horas del día.
-              </p>
+              <div className="space-y-1.5 font-sans text-[11px] text-[#7A6E5F]">
+                {apartment.houseRules && apartment.houseRules.length > 0 ? (
+                  <ul className="list-disc pl-4 space-y-1 mt-1 text-[#5A5044]">
+                    {apartment.houseRules.map((rule, index) => (
+                      <li key={index}>{rule}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p className="leading-relaxed">
+                    Se prohíben ruidos estridentes o fiestas masivas. Se exige cuidado estricto de la unidad y sus acabados. Servicio de atención telefónica disponible las 24 horas.
+                  </p>
+                )}
+              </div>
             </div>
 
             {/* SECCIÓN RESEÑAS */}

@@ -35,17 +35,60 @@ const getDatesInRange = (startDateStr: string, endDateStr: string): string[] => 
 export default function App() {
   // --- ESTADOS PRINCIPALES ---
   const [apartments, setApartments] = useState<Apartment[]>(() => {
-    const stored = localStorage.getItem('kala_apartments');
-    return stored ? JSON.parse(stored) : INITIAL_APARTMENTS;
+    const stored = localStorage.getItem('h2_apartments');
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored) as Apartment[];
+        // Sincronizar dinámicamente las imágenes y características con INITIAL_APARTMENTS para evitar problemas de caché local
+        const updated = parsed.map(apt => {
+          const original = INITIAL_APARTMENTS.find(o => o.id === apt.id);
+          if (original) {
+            return {
+              ...apt,
+              mainImage: original.mainImage,
+              gallery: original.gallery,
+              cleaningFee: apt.cleaningFee || original.cleaningFee,
+              registrationFee: apt.registrationFee || original.registrationFee,
+              checkInTime: apt.checkInTime || original.checkInTime,
+              checkOutTime: apt.checkOutTime || original.checkOutTime,
+              houseRules: apt.houseRules || original.houseRules
+            };
+          }
+          return apt;
+        });
+        const newApts = INITIAL_APARTMENTS.filter(o => !parsed.some(apt => apt.id === o.id));
+        return [...updated, ...newApts];
+      } catch (e) {
+        return INITIAL_APARTMENTS;
+      }
+    }
+    return INITIAL_APARTMENTS;
   });
 
   const [bookings, setBookings] = useState<Booking[]>(() => {
-    const stored = localStorage.getItem('kala_bookings');
-    return stored ? JSON.parse(stored) : [];
+    const stored = localStorage.getItem('h2_bookings') || localStorage.getItem('kala_bookings');
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored) as Booking[];
+        return parsed.map((b) => {
+          const original = INITIAL_APARTMENTS.find((o) => o.id === b.apartmentId);
+          if (original) {
+            return {
+              ...b,
+              apartmentImage: original.mainImage,
+            };
+          }
+          return b;
+        });
+      } catch (e) {
+        return [];
+      }
+    }
+    return [];
   });
 
   const [filters, setFilters] = useState<SearchFilters>({
-    priceRange: [50, 600],
+    priceRange: [300000, 2500000],
     zone: 'all',
     checkIn: '',
     checkOut: '',
@@ -58,11 +101,11 @@ export default function App() {
 
   // --- PERSISTENCIA LOCAL ---
   useEffect(() => {
-    localStorage.setItem('kala_apartments', JSON.stringify(apartments));
+    localStorage.setItem('h2_apartments', JSON.stringify(apartments));
   }, [apartments]);
 
   useEffect(() => {
-    localStorage.setItem('kala_bookings', JSON.stringify(bookings));
+    localStorage.setItem('h2_bookings', JSON.stringify(bookings));
   }, [bookings]);
 
   // --- GESTIÓN DE NOTIFICACIONES ---
@@ -192,7 +235,7 @@ export default function App() {
 
   const handleResetFilters = () => {
     setFilters({
-      priceRange: [50, 600],
+      priceRange: [300000, 2500000],
       zone: 'all',
       checkIn: '',
       checkOut: '',
@@ -200,7 +243,7 @@ export default function App() {
     });
   };
 
-  const maxPrice = Math.max(...apartments.map((a) => a.pricePerNight), 500);
+  const maxPrice = Math.max(...apartments.map((a) => a.pricePerNight), 2500000);
 
   // Ambientes destacados de la galería
   const showcaseGallery = [
@@ -208,19 +251,19 @@ export default function App() {
       title: 'El Salón del Atardecer',
       location: 'Centro Histórico, Cartagena',
       image: '/src/assets/images/hero_apartment_1784241814906.jpg',
-      desc: 'Diseño sobrio de maderas claras frente a la inmensidad del Mar Caribe.',
+      desc: 'Diseño vanguardista y acabados de alta gama frente a la inmensidad del Mar Caribe.',
     },
     {
       title: 'El Santuario del Descanso',
       location: 'Getsemaní, Cartagena',
       image: '/src/assets/images/apartment_bedroom_1784241829783.jpg',
-      desc: 'Linos orgánicos lavados combinados con sutiles paneles de pino blanco.',
+      desc: 'Linos de primera calidad combinados con un interiorismo sobrio y luz natural cálida.',
     },
     {
       title: 'La Terraza del Horizonte',
       location: 'Castillogrande, Cartagena',
       image: '/src/assets/images/apartment_terrace_1784241841225.jpg',
-      desc: 'Piscina infinity rodeada de muros blancos pulidos y decks de teca.',
+      desc: 'Piscina infinity y terrazas de ensueño diseñadas para disfrutar de la brisa caribeña.',
     }
   ];
 
@@ -238,17 +281,17 @@ export default function App() {
         </div>
       )}
 
-      {/* SECCIÓN HERO (Alto Impacto Visual, Madera y Paredes Blancas) */}
+      {/* SECCIÓN HERO (Alto Impacto Visual, Diseño de Vanguardia y Vistas al Mar) */}
       <section className="relative w-full h-[640px] bg-[#3A322B] overflow-hidden flex items-center">
         {/* Fondo de alta jerarquía */}
         <div className="absolute inset-0 z-0">
           <img
             src="/src/assets/images/hero_apartment_1784241814906.jpg"
-            alt="Interiores nórdicos de Kala Cartagena"
+            alt="Interiores de lujo de H&2 Real Estate"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover opacity-65 scale-100 animate-fade-in"
           />
-          {/* Capa de luz nórdica limpia */}
+          {/* Capa de luz limpia */}
           <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
         </div>
 
@@ -256,15 +299,15 @@ export default function App() {
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full text-white space-y-6">
           <div className="space-y-2">
             <span className="font-mono text-[10px] md:text-xs uppercase tracking-[0.3em] text-[#E6DEC2] block">
-              Esencia Escandinava • Calidez Caribeña
+              H&2 Real Estate SAS • Alquileres de Lujo
             </span>
             <h1 className="font-serif text-4xl md:text-6xl lg:text-7xl font-normal tracking-tight max-w-3xl leading-none">
-              Refugios de <span className="italic">Madera</span> y <span className="italic">Brisa</span>
+              Exclusividad frente al <span className="italic">Mar Caribe</span>
             </h1>
           </div>
           
           <p className="font-sans text-sm md:text-base text-[#D4CBBF] max-w-xl leading-relaxed font-light">
-            Alquileres vacacionales de lujo en Cartagena. Apartamentos meticulosamente diseñados bajo el minimalismo nórdico, priorizando la madera clara, paredes de estuco blanco inmaculado y amplias visuales del océano.
+            Alquileres vacacionales y de estancias premium en Cartagena de Indias. Apartamentos y áticos espectaculares con acabados de alta gama, vistas privilegiadas al océano y atención personalizada las 24 horas.
           </p>
 
           <div className="pt-4 flex flex-wrap gap-4">
@@ -294,11 +337,11 @@ export default function App() {
             Curaduría Visual
           </span>
           <h2 className="font-sans font-medium text-2xl tracking-tight text-[#3A322B] uppercase">
-            La Estética del Silencio
+            La Estética de la Exclusividad
           </h2>
           <div className="w-12 h-0.5 bg-[#A38D75] mx-auto mt-2" />
           <p className="font-serif italic text-xs text-[#7A6E5F] leading-relaxed pt-1">
-            "Donde el estuco blanco captura la luz tropical de Cartagena, y el roble natural la amansa."
+            "Donde el diseño de vanguardia captura la brisa tropical y define el confort absoluto de Cartagena."
           </p>
         </div>
 
@@ -398,7 +441,7 @@ export default function App() {
             )}
           </div>
 
-          {/* Mapa Interactivo de Ubicación Flotante Estilo Nórdico (5 de 12 columnas) */}
+          {/* Mapa Interactivo de Ubicación Flotante H&2 Real Estate (5 de 12 columnas) */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <MapContainer
               apartments={filteredApartments}
@@ -420,10 +463,10 @@ export default function App() {
           <div className="space-y-3">
             <Award className="w-6 h-6 text-[#A38D75]" />
             <h4 className="font-sans font-semibold text-xs uppercase tracking-wider text-[#3A322B]">
-              Garantía Nórdica
+              Garantía H&2
             </h4>
             <p className="font-sans text-xs text-[#7A6E5F] leading-relaxed">
-              Cada espacio está auditado personalmente por diseñadores de interiores escandinavos para asegurar la pureza del diseño, el correcto estado de los muebles de madera y el confort térmico.
+              Cada espacio está auditado personalmente por asesores expertos en H&2 Real Estate para garantizar acabados de lujo, climatización óptima y total confort durante su estadía.
             </p>
           </div>
           <div className="space-y-3">
@@ -451,9 +494,9 @@ export default function App() {
       <footer className="bg-[#3A322B] text-[#D4CBBF] border-t border-[#A38D75]/30 py-12 px-6 lg:px-12 w-full text-xs">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 border-b border-[#A38D75]/10 pb-8">
           <div className="text-center md:text-left space-y-2">
-            <span className="font-sans font-bold text-base tracking-widest text-white block">KALA</span>
+            <span className="font-sans font-bold text-base tracking-widest text-white block">H&2 REAL ESTATE</span>
             <span className="font-mono text-[9px] uppercase tracking-widest text-[#C0B4A0] block">
-              Cartagena Nordic Luxury Vacation Rentals
+              Cartagena Luxury Vacation Rentals & Premium Suites
             </span>
           </div>
 
@@ -464,13 +507,13 @@ export default function App() {
             </span>
             <span className="flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-[#E6DEC2]" />
-              <span>contacto@kalacartagena.com</span>
+              <span>contacto@hy2realestatesas.com.co</span>
             </span>
           </div>
         </div>
 
         <div className="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] font-mono text-[#9A8E7E]">
-          <p>© 2026 KALA Nordic Apartments. Todos los derechos reservados. Registro Nacional de Turismo N° 87293.</p>
+          <p>© 2026 H&2 Real Estate SAS. Todos los derechos reservados. Registro Nacional de Turismo N° 87293.</p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-white transition-colors">Políticas de Privacidad</a>
             <a href="#" className="hover:text-white transition-colors">Términos del Servicio</a>

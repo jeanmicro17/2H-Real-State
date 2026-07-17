@@ -1,6 +1,6 @@
 {
-  "name": "Alquiler Apartamentos Lujo Cartagena",
-  "description": "Plataforma de renta de apartamentos de lujo por noche en Cartagena con estética de diseño interior nórdico. Incluye sistema de reservas, pasarela de pago simulada, reseñas de usuarios y mapa interactivo.",
+  "name": "H&2 Real Estate SAS",
+  "description": "Plataforma de renta de apartamentos de lujo por noche en Cartagena gestionada por H&2 Real Estate SAS. Incluye sistema de reservas, pasarela de pago simulada, reseñas de usuarios y mapa interactivo.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

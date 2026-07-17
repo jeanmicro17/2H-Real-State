@@ -1,6 +1,7 @@
 import React from 'react';
 import { X, Calendar, CheckCircle, Trash2, ArrowRight, Compass, ShieldAlert } from 'lucide-react';
 import { Booking } from '../types';
+import { formatPrice } from '../utils';
 
 interface MyBookingsModalProps {
   isOpen: boolean;
@@ -97,7 +98,7 @@ export default function MyBookingsModal({ isOpen, onClose, bookings, onCancelBoo
                     <div className="mt-4 pt-3 border-t border-[#F5EDE2] flex items-center justify-between">
                       <div className="font-mono text-[10px]">
                         <span className="text-[#9A8E7E]">Cobrado: </span>
-                        <span className="font-bold text-[#3A322B]">${booking.totalPrice} USD</span>
+                        <span className="font-bold text-[#3A322B]">{formatPrice(booking.totalPrice)}</span>
                       </div>
 
                       <button
